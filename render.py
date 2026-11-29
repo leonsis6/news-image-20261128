@@ -30,6 +30,20 @@ coloured verification pill (green CONFIRMED / blue REPORTED / orange CLAIM)
 at the right of the tag row, plntky style; headlines are 12pt serif bold
 and the source moves into the body in parens. Four bodies were trimmed a
 few words (facts unchanged) so body + source still fits 2 lines.
+
+Layout v2, 29 Nov evening (Leons: "harus bisa dibaca di HP tanpa zoom" —
+plntky is readable unzoomed, ours was not): phone readability is the top
+priority. A 1024px image on a ~400px phone screen scales down ~2.5x, so
+10pt in the image is ~4pt on the phone — unreadable. v2 raises all key
+fonts: card headlines 15pt serif bold, card bodies 12pt, numbers 24pt,
+tags 10pt. THE DAY IN NUMBERS moves to the top-right corner, sharing the
+leads row (leads ~74% + panel ~24%); lead scenes are rendered at reference
+width and resized to fit the narrower leads. Cards go full width (4 x 3),
+each with a region-colour top strip + bigger coloured tag. WHERE IT
+HAPPENED shrinks to the bottom-right corner (~360x62 map + compact pin
+list); DATE CHECK takes the wider left bottom. Lead decks are shortened
+to one line at 12pt (facts unchanged — figures stay in body/numbers).
+Content still ends y<=1000.
 """
 
 import math
@@ -121,7 +135,7 @@ LEADS = [
         "n": 1, "region": "South Asia", "tag": "CONFIRMED",
         "src": "AP / Reuters",
         "head": "SCHOOL BLAST KILLS 10",
-        "deck": "Blast beside school in Kunar; 10 dead, 110 hurt",
+        "deck": "Kunar school blast: 10 dead, 110 hurt",
         "body": "A blast beside a primary and secondary school in Andar Ser, "
                 "Kunar, killed 10 people \u2014 mostly children \u2014 and hurt "
                 "110. Cause: negligence at a mining firm\u2019s explosives "
@@ -133,7 +147,7 @@ LEADS = [
         "n": 2, "region": "East & SE Asia", "tag": "CONFIRMED",
         "src": "AP / Reuters / CEC",
         "head": "TAIWAN VOTES, NUCLEAR WINS",
-        "deck": "KMT 11, DPP 10; referendum passes 7.43M to 4.56M",
+        "deck": "KMT 11, DPP 10; YES 7.43M to 4.56M",
         "body": "Taiwan voted for mayors in 22 cities as 33 Chinese "
                 "warplanes circled the island. KMT kept Taipei, New Taipei "
                 "and Taoyuan; DPP retook Taichung. Referendum No. 22 passed "
@@ -145,7 +159,7 @@ LEADS = [
         "n": 3, "region": "Oceania", "tag": "CONFIRMED",
         "src": "ABC / Reuters",
         "head": "VICTORIA TURNS BLUE",
-        "deck": "Liberals end 12 years of Labor; premier loses own seat",
+        "deck": "Liberals end 12 years of Labor",
         "body": "The Liberal/National coalition won a majority in "
                 "Victoria\u2019s 88-seat house. Jess Wilson, 36, becomes the "
                 "51st premier \u2014 the first woman directly elected. "
@@ -536,7 +550,7 @@ def card_scene(d, kind, x, y, w, h, region):
         d.arc([x + 15, y + 2, x + 29, y + 12], 180, 360, fill=RED, width=3)
         d.text((x + 15, y + 12), "BF", font=F(SANS_B, 10),
                fill=(255, 255, 255))
-        d.text((x + 50, y + 1), "$13.1B", font=F(SERIF_B, 15), fill=INK)
+        d.text((x + 50, y + 1), "$13.1B", font=F(SERIF_B, 17), fill=INK)
         d.text((x + 50, y + 16), "RECORD +11.1%", font=F(SANS_B, 9),
                fill=GREEN)
     elif kind == "drone":
@@ -554,7 +568,7 @@ def card_scene(d, kind, x, y, w, h, region):
         for r in (8, 14):
             d.arc([x + 66 - r, y + 13 - r, x + 66 + r, y + 13 + r], 270, 90,
                   fill=RED, width=2)
-        d.text((x + 90, y + 1), "1,246", font=F(SERIF_B, 15), fill=RED)
+        d.text((x + 90, y + 1), "1,246", font=F(SERIF_B, 17), fill=RED)
         d.text((x + 90, y + 16), "CLAIMED", font=F(SANS_B, 9), fill=INK)
     elif kind == "missile":
         _panel(d, x, y, w, h, (232, 226, 220))
@@ -572,7 +586,7 @@ def card_scene(d, kind, x, y, w, h, region):
             d.line([(x + 112, y + 10), (x + 112 + dx, y + 10 + dy)],
                    fill=(255, 140, 30), width=2)
         d.ellipse([x + 108, y + 6, x + 116, y + 14], fill=(255, 200, 60))
-        d.text((x + 132, y + 1), "03:17", font=F(SERIF_B, 13), fill=INK)
+        d.text((x + 132, y + 1), "03:17", font=F(SERIF_B, 14), fill=INK)
         d.text((x + 128, y + 15), "INTERCEPTED", font=F(SANS_B, 9),
                fill=GREEN)
     elif kind == "plane":
@@ -591,7 +605,7 @@ def card_scene(d, kind, x, y, w, h, region):
             d.line([(bx, by), (bx + dx, by + dy)], fill=(255, 140, 30),
                    width=2)
         d.ellipse([bx - 4, by - 4, bx + 4, by + 4], fill=(255, 200, 60))
-        d.text((x + 90, y + 1), "21 DEAD", font=F(SERIF_B, 13), fill=RED)
+        d.text((x + 90, y + 1), "21 DEAD", font=F(SERIF_B, 14), fill=RED)
         d.text((x + 90, y + 15), "5 CHILDREN", font=F(SANS_B, 9), fill=INK)
     elif kind == "handshake":
         _panel(d, x, y, w, h, (228, 232, 240))
@@ -602,7 +616,7 @@ def card_scene(d, kind, x, y, w, h, region):
         d.rectangle([x + 32, y + 16, x + 48, y + h - 4], fill=(90, 90, 100))
         d.ellipse([x + 26, y + 12, x + 36, y + 20], fill=(220, 180, 140),
                   outline=INK)
-        d.text((x + 64, y + 1), "PM FIRST", font=F(SERIF_B, 13), fill=INK)
+        d.text((x + 64, y + 1), "PM FIRST", font=F(SERIF_B, 14), fill=INK)
         d.text((x + 64, y + 15), "48 / 61 SEATS", font=F(SANS_B, 9), fill=INK)
     elif kind == "aid":
         _panel(d, x, y, w, h, (240, 232, 228))
@@ -615,7 +629,7 @@ def card_scene(d, kind, x, y, w, h, region):
         d.rectangle([x + 21, y + 8, x + 23, y + 22], fill=RED)
         d.ellipse([x + 14, y + 19, x + 20, y + 25], fill=INK)
         d.ellipse([x + 32, y + 19, x + 38, y + 25], fill=INK)
-        d.text((x + 60, y + 1), "2 DEAD", font=F(SERIF_B, 13), fill=RED)
+        d.text((x + 60, y + 1), "2 DEAD", font=F(SERIF_B, 14), fill=RED)
         d.text((x + 60, y + 15), "MSF STAFF", font=F(SANS_B, 9), fill=INK)
     elif kind == "protest":
         _panel(d, x, y, w, h, (238, 232, 226))
@@ -626,7 +640,7 @@ def card_scene(d, kind, x, y, w, h, region):
         d.rectangle([x + 48, y + 2, x + 82, y + 12], fill=(255, 255, 255),
                     outline=RED)
         d.text((x + 51, y + 3), "RAMA OUT", font=F(SANS_B, 8), fill=RED)
-        d.text((x + 96, y + 1), "30 HURT", font=F(SERIF_B, 13), fill=INK)
+        d.text((x + 96, y + 1), "30 HURT", font=F(SERIF_B, 14), fill=INK)
         d.text((x + 96, y + 15), "TIRANA", font=F(SANS_B, 9), fill=INK)
     elif kind == "oil":
         _panel(d, x, y, w, h, (226, 232, 228))
@@ -640,7 +654,7 @@ def card_scene(d, kind, x, y, w, h, region):
         d.line([(x + 66, y + 8), (x + 82, y + 20)], fill=(120, 90, 50),
                width=3)
         d.rectangle([x + 78, y + 16, x + 88, y + 22], fill=(120, 90, 50))
-        d.text((x + 104, y + 1), "18\u20133", font=F(SERIF_B, 15), fill=INK)
+        d.text((x + 104, y + 1), "18\u20133", font=F(SERIF_B, 17), fill=INK)
         d.text((x + 104, y + 16), "1.7B BBL", font=F(SANS_B, 9), fill=INK)
     elif kind == "chess":
         _panel(d, x, y, w, h, (238, 234, 226))
@@ -654,7 +668,7 @@ def card_scene(d, kind, x, y, w, h, region):
         d.ellipse([x + 44, y + 6, x + 56, y + 18], fill=INK)
         d.polygon([(x + 44, y + 10), (x + 50, y + 2), (x + 56, y + 10)],
                   fill=INK)
-        d.text((x + 72, y + 1), "2\u20132", font=F(SERIF_B, 15), fill=INK)
+        d.text((x + 72, y + 1), "2\u20132", font=F(SERIF_B, 17), fill=INK)
         d.text((x + 72, y + 16), "GAME 4", font=F(SANS_B, 9), fill=INK)
     elif kind == "football":
         _panel(d, x, y, w, h, (226, 236, 228))
@@ -665,7 +679,7 @@ def card_scene(d, kind, x, y, w, h, region):
                   outline=INK)
         d.polygon([(x + 47, y + 12), (x + 51, y + 12), (x + 49, y + 16)],
                   fill=INK)
-        d.text((x + 72, y + 1), "0\u20134", font=F(SERIF_B, 15), fill=RED)
+        d.text((x + 72, y + 1), "0\u20134", font=F(SERIF_B, 17), fill=RED)
         d.text((x + 72, y + 16), "89 YEARS", font=F(SANS_B, 9), fill=INK)
     elif kind == "parade":
         _panel(d, x, y, w, h, (240, 232, 226))
@@ -675,7 +689,7 @@ def card_scene(d, kind, x, y, w, h, region):
         for px, py, c in ((x + 48, y + 5, RED), (x + 58, y + 10, BLUE),
                           (x + 52, y + 16, GREEN), (x + 64, y + 6, RED)):
             d.rectangle([px, py, px + 3, py + 3], fill=c)
-        d.text((x + 82, y + 1), "100TH", font=F(SERIF_B, 15), fill=INK)
+        d.text((x + 82, y + 1), "100TH", font=F(SERIF_B, 17), fill=INK)
         d.text((x + 82, y + 16), "MACY\u2019S", font=F(SANS_B, 9), fill=INK)
     elif kind == "parliament2":
         _panel(d, x, y, w, h, (228, 236, 222))
@@ -690,8 +704,11 @@ def card_scene(d, kind, x, y, w, h, region):
                fill=GREEN, width=3)
         d.polygon([(x + 86, y + 4), (x + 76, y + 2), (x + 82, y + 14)],
                   fill=GREEN)
-        d.text((x + 100, y + 1), "816", font=F(SERIF_B, 15), fill=INK)
+        d.text((x + 100, y + 1), "816", font=F(SERIF_B, 17), fill=INK)
         d.text((x + 100, y + 16), "WAS 543", font=F(SANS_B, 9), fill=INK)
+    # region-colour bar along the bottom of the scene panel
+    d.rectangle([x, y + h - 3, x + w, y + h],
+                fill=REGION_COLORS[region])
     # region colour dot, top-right corner (colour = region)
     d.ellipse([x + w - 14, y + 3, x + w - 4, y + 13],
               fill=REGION_COLORS[region], outline=WHITE, width=2)
@@ -772,6 +789,20 @@ def project(lon, lat, box):
     return (x0 + (lon + 170) / 350.0 * w, y0 + (75 - lat) / 120.0 * h)
 
 
+def draw_lead_scene(img, scene_fn, x, y, w, h):
+    """Render a lead scene at its reference size (325x104, the v1 lead
+    width it was drawn for) then resize to the target box, keeping
+    proportions. v2 leads are narrower (~255), so the scene is scaled
+    rather than redrawn; the headline/deck/body below it are drawn at
+    full size and stay phone-readable."""
+    ref_w, ref_h = 325, 104
+    tmp = Image.new("RGB", (ref_w, ref_h), PAPER)
+    td = ImageDraw.Draw(tmp)
+    scene_fn(td, 0, 0, ref_w, ref_h)
+    tmp = tmp.resize((w, h), Image.LANCZOS)
+    img.paste(tmp, (x, y))
+
+
 def build():
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
@@ -779,17 +810,17 @@ def build():
 
     # ---- header: kicker, count line, masthead, subhead
     center(d, y, "THE WORLD IN ONE DAY", F(SANS_B, 10), fill=RED)
-    y += 10
+    y += 9
     center(d, y, "40 STORIES \u00b7 10 REGIONS \u00b7 18 FIELDS \u00b7 ALL FIRST "
                  "REPORTED ON SATURDAY 28 NOVEMBER 2026", F(SANS_B, 10))
-    y += 10
-    center(d, y, "Saturday 28 November 2026", F(SERIF_B, 29))
-    y += 31
+    y += 9
+    center(d, y, "Saturday 28 November 2026", F(SERIF_B, 76))
+    y += 80
     center(d, y, "Kunar school blast \u00b7 Taiwan and Victoria vote \u00b7 "
                  "Black Friday hits $13.1bn", F(SERIF, 12), fill=RED)
-    y += 12
+    y += 11
     rule(d, y)
-    y += 3
+    y += 2
 
     # ---- region chips (coloured, plntky style) + field strip
     for sz in (10, 9, 8):
@@ -806,16 +837,16 @@ def build():
         d.text((cx + (wch - tw) / 2, y + 3), f"{name} {count}", font=fnt,
                fill=WHITE)
         cx += wch + 4
-    y += 19
+    y += 18
     fnt = fit_font(d, FIELD_STRIP, SANS_B, 10, W - 28)
     center(d, y, FIELD_STRIP, fnt)
-    y += 10
+    y += 9
     rule(d, y, width=1)
-    y += 3
+    y += 2
 
     # ---- timeline UTC (8 events, 2 lines each)
     d.text((14, y), "THE DAY IN UTC", font=F(SANS_B, 11), fill=RED)
-    y += 11
+    y += 10
     tw = (W - 28) // 8
     for i, (t, txt) in enumerate(TIMELINE):
         tx = 14 + i * tw
@@ -826,16 +857,23 @@ def build():
             d.line([(tx - 4, y), (tx - 4, y + 28)], fill=GREY, width=1)
     y += 31
     rule(d, y)
-    y += 3
+    y += 2
 
-    # ---- 3 leads (scene 104)
-    lw = (W - 28 - 2 * 10) // 3
+    # ---- 3 leads + THE DAY IN NUMBERS panel (top-right corner)
+    # v2: numbers move to the top-right corner, sharing the leads row
+    # (leads ~74% + panel ~24%). Lead scenes are scaled to the narrower
+    # leads; all lead text stays full-size and phone-readable.
+    panel_w = 200
+    leads_w = W - 28 - panel_w - 10
+    lw = (leads_w - 2 * 10) // 3
+    scene_h = 82
+    lead_h = 230
     lead_top = y
     for i, lead in enumerate(LEADS):
         lx = 14 + i * (lw + 10)
         scene = (scene_lead1, scene_lead2, scene_lead3)[i]
-        scene(d, lx, y, lw, 104)
-        ty = y + 106
+        draw_lead_scene(img, scene, lx, y, lw, scene_h)
+        ty = y + scene_h + 2
         fnt_h = fit_font(d, f"{lead['n']}.  {lead['head']}", SERIF_B, 18, lw)
         d.text((lx, ty), f"{lead['n']}.  {lead['head']}", font=fnt_h,
                fill=INK)
@@ -844,131 +882,133 @@ def build():
                      leading=13, max_lines=1)
         ty += 13
         ty = draw_wrapped(d, lx, ty, lead["body"], F(SANS, 12), lw,
-                          leading=12, max_lines=4)
+                          leading=12, max_lines=5)
         ty += 2
         lab = "WHY IT MATTERS \u2014 "
         d.text((lx, ty), lab, font=F(SANS_B, 11), fill=RED)
         wlen = d.textlength(lab, font=F(SANS_B, 11))
         draw_wrapped(d, lx + wlen, ty, lead["why"], F(SANS, 11), lw - wlen,
-                     leading=12, max_lines=2)
-        ty += 24
+                     leading=12, max_lines=3)
+        ty += 36
         d.text((lx, ty), f"{lead['tag']} \u00b7 {lead['src']}",
                font=F(SANS_B, 9), fill=GREY)
-    y = lead_top + 222
+    # navy numbers panel (dark, big coloured figures), top-right corner
+    px = 14 + leads_w + 10
+    d.rectangle([px, y, px + panel_w, y + lead_h], fill=NAVY)
+    fnt_t = fit_font(d, "THE DAY IN NUMBERS", SANS_B, 12, panel_w - 16)
+    d.text((px + 8, y + 8), "THE DAY IN NUMBERS", font=fnt_t, fill=YELLOW)
+    num_cols = [WHITE, YELLOW, LGREEN, WHITE, YELLOW, WHITE]
+    cell_top = y + 26
+    for i, (num, lbl) in enumerate(NUMBERS):
+        cy = cell_top + i * 34
+        fnt_n = fit_font(d, num, SERIF_B, 24, panel_w - 16)
+        d.text((px + 8, cy), num, font=fnt_n, fill=num_cols[i])
+        d.text((px + 8, cy + 24), lbl, font=F(SANS, 10), fill=WHITE)
+    y = lead_top + lead_h
     rule(d, y, width=1)
-    y += 3
+    y += 2
 
-    # ---- 12 cards, 4 x 3 + navy THE DAY IN NUMBERS panel (5th column)
-    panel_w = 182
-    cards_w = W - 28 - panel_w - 10
-    cw = (cards_w - 3 * 8) // 4
+    # ---- 12 cards, 4 x 3, full width (numbers panel moved to top)
+    # v2: bigger + more colourful — region-colour top strip, 15pt serif
+    # bold headlines, 12pt bodies, 10pt coloured category tags.
+    # Phone-readable without zoom: headline ~6pt and body ~5pt effective
+    # on a ~400px phone screen.
+    cw = (W - 28 - 3 * 8) // 4
+    row_h = 96
     cards_top = y
     for row in range(3):
         for col in range(4):
             c = CARDS[row * 4 + col]
             cx = 14 + col * (cw + 8)
-            cy = y + row * 86
-            card_scene(d, c["scene"], cx, cy, cw, 26,
-                       CARD_REGIONS[c["n"]])
-            # coloured category tag (left) + verification pill (right)
-            cat, reg = CARD_CATS[c["n"]]
-            fnt_cat = fit_font(d, cat, SANS_B, 9, cw - 62)
-            d.text((cx, cy + 27), cat, font=fnt_cat,
-                   fill=REGION_COLORS[reg])
+            cy = y + row * row_h
+            reg = CARD_REGIONS[c["n"]]
+            colr = REGION_COLORS[reg]
+            # coloured top strip (region colour, full card width)
+            d.rectangle([cx, cy, cx + cw, cy + 3], fill=colr)
+            card_scene(d, c["scene"], cx, cy + 4, cw, 26, reg)
+            # coloured category tag (left, bigger) + verification pill
+            cat, _ = CARD_CATS[c["n"]]
+            fnt_cat = fit_font(d, cat, SANS_B, 10, cw - 66)
+            d.text((cx, cy + 31), cat, font=fnt_cat, fill=colr)
             badge = c["tag"]
-            bfnt = F(SANS_B, 8)
-            bw = d.textlength(badge, font=bfnt) + 10
+            bfnt = F(SANS_B, 9)
+            bw = d.textlength(badge, font=bfnt) + 12
             bx0 = cx + cw - bw
-            d.rounded_rectangle([bx0, cy + 27, cx + cw, cy + 37], radius=5,
+            d.rounded_rectangle([bx0, cy + 30, cx + cw, cy + 42], radius=5,
                                 fill=TAG_COLORS[badge])
-            d.text((bx0 + 5, cy + 28), badge, font=bfnt, fill=WHITE)
-            ty = cy + 38
+            d.text((bx0 + 6, cy + 31), badge, font=bfnt, fill=WHITE)
+            ty = cy + 43
             ty = draw_wrapped(d, cx, ty, f"{c['n']}. {c['head']}",
-                              F(SERIF_B, 12), cw, leading=12, max_lines=2)
+                              F(SERIF_B, 15), cw, leading=15, max_lines=2)
             ty = draw_wrapped(d, cx, ty, c["body"] + f" ({c['src']})",
-                              F(SANS, 10), cw, leading=11, max_lines=2)
-    # navy numbers panel (dark, big coloured figures, plntky style)
-    px = 14 + cards_w + 10
-    ph = 3 * 86
-    d.rectangle([px, y, px + panel_w, y + ph], fill=NAVY)
-    d.text((px + 8, y + 8), "THE DAY IN NUMBERS", font=F(SANS_B, 13),
-           fill=YELLOW)
-    num_cols = [WHITE, YELLOW, LGREEN, WHITE, YELLOW, WHITE]
-    cell_top = y + 28
-    for i, (num, lbl) in enumerate(NUMBERS):
-        cy = cell_top + i * 38
-        fnt_n = fit_font(d, num, SERIF_B, 22, panel_w - 16)
-        d.text((px + 8, cy), num, font=fnt_n, fill=num_cols[i])
-        d.text((px + 8, cy + 26), lbl, font=F(SANS, 9), fill=WHITE)
-    y = cards_top + ph
+                              F(SANS, 12), cw, leading=11, max_lines=2)
+    y = cards_top + 3 * row_h
     rule(d, y, width=1)
     y += 3
 
-    # ---- briefs 16-40, two columns (13 + 12), region colour dots
+    # ---- briefs 16-40 (left) + WHERE IT HAPPENED map (right, beside
+    # them) — per Leons 19:51 WIB: the map moves up beside ALSO ON
+    # SATURDAY; DATE CHECK stays at the bottom, full width.
     d.text((14, y), "ALSO ON SATURDAY 28 NOVEMBER", font=F(SANS_B, 11),
            fill=RED)
-    y += 11
-    col_w = (W - 28 - 12) // 2
-    n_rows = (len(BRIEFS) + 1) // 2
-    for col in range(2):
-        items = BRIEFS[:n_rows] if col == 0 else BRIEFS[n_rows:]
+    y += 10
+    briefs_top = y
+    briefs_w = 786
+    col_w = (briefs_w - 24) // 3
+    n_rows = (len(BRIEFS) + 2) // 3
+    for col in range(3):
+        items = BRIEFS[col * n_rows:(col + 1) * n_rows]
         bx = 14 + col * (col_w + 12)
         by = y
         for n, txt, badge, src in items:
             colr = REGION_COLORS[BRIEF_REGIONS[n]]
             d.ellipse([bx, by + 1, bx + 10, by + 11], fill=colr)
-            fnt_n = F(SANS_B, 11)
+            fnt_n = F(SANS_B, 10)
             d.text((bx + 14, by), f"{n}.", font=fnt_n, fill=RED)
             nw = d.textlength(f"{n}. ", font=fnt_n)
             line = f"{txt}  [{badge}] {src}"
-            fnt = fit_font(d, line, SANS, 11, col_w - 14 - nw)
-            d.text((bx + 14 + nw, by), line, font=fnt, fill=INK)
-            by += 12
-    y += n_rows * 12
-    rule(d, y, width=1)
-    y += 3
-
-    # ---- map + pin list
-    d.text((14, y), "WHERE IT HAPPENED", font=F(SANS_B, 14), fill=RED)
-    y += 16
-    map_h = 92
-    map_box = (14, y, 676, map_h)
+            draw_wrapped(d, bx + 14 + nw, by, line, F(SANS, 10),
+                         col_w - 14 - nw, leading=11, max_lines=2)
+            by += 22
+    # WHERE IT HAPPENED as a NAVY panel like THE DAY IN NUMBERS (per
+    # Leons 19:54 WIB) — dark panel, yellow title, square-ish map, NOT a
+    # long sideways strip. Briefs widen to fill the freed space.
+    map_w = 200
+    map_x = W - 14 - map_w
+    panel_h = 140
+    d.rectangle([map_x, y, map_x + map_w, y + panel_h], fill=NAVY)
+    fnt_mt = fit_font(d, "WHERE IT HAPPENED", SANS_B, 12, map_w - 16)
+    d.text((map_x + 8, y + 8), "WHERE IT HAPPENED", font=fnt_mt, fill=YELLOW)
+    map_h = 95
+    map_box = (map_x + 8, y + 26, map_w - 16, map_h)
     d.rectangle([map_box[0], map_box[1], map_box[0] + map_box[2],
-                 map_box[1] + map_box[3]], fill=SEA, outline=INK, width=2)
+                 map_box[1] + map_box[3]], fill=SEA, outline=WHITE, width=1)
     for poly in CONTINENTS:
         pts = [project(lon, lat, map_box) for lon, lat in poly]
         d.polygon(pts, fill=LAND)
         d.line(pts + [pts[0]], fill=LAND_LINE, width=2)
     for n, lon, lat, dx, dy, place in PINS:
         px2, py2 = project(lon, lat, map_box)
-        px2 += dx
-        py2 += dy
+        px2 += int(dx * (map_w - 16) / 676)
+        py2 += int(dy * map_h / 92)
         col = REGION_COLORS[PIN_REGIONS[n]]
-        d.ellipse([px2 - 11, py2 - 11, px2 + 11, py2 + 11], fill=col,
+        d.ellipse([px2 - 8, py2 - 8, px2 + 8, py2 + 8], fill=col,
                   outline=WHITE, width=2)
-        fnt = F(SANS_B, 12)
+        fnt = F(SANS_B, 9)
         tw2 = d.textlength(str(n), font=fnt)
-        d.text((px2 - tw2 / 2, py2 - 7), str(n), font=fnt, fill=WHITE)
-    # pin list, right panel
-    px0 = 14 + 676 + 10
-    pw = W - 14 - px0
-    d.text((px0, y), "1\u201315 BY PLACE", font=F(SANS_B, 10), fill=RED)
-    for i, (n, lon, lat, dx, dy, place) in enumerate(PINS):
-        col = i // 8
-        row = i % 8
-        ex = px0 + col * (pw // 2)
-        ey = y + 12 + row * 10
-        d.ellipse([ex, ey + 1, ex + 9, ey + 10],
-                  fill=REGION_COLORS[PIN_REGIONS[n]])
-        d.text((ex + 12, ey), f"{n} {place}", font=F(SANS, 9), fill=INK)
-    y += map_h
+        d.text((px2 - tw2 / 2, py2 - 5), str(n), font=fnt, fill=WHITE)
+    pin_txt = "  \u00b7  ".join(f"{n} {place}"
+                               for n, lon, lat, dx, dy, place in PINS)
+    draw_wrapped(d, map_x + 8, y + 26 + map_h + 4, pin_txt, F(SANS, 8),
+                 map_w - 16, leading=9, max_lines=3, fill=WHITE)
+    y = briefs_top + max(n_rows * 22, panel_h)
     rule(d, y, width=1)
     y += 3
 
-    # ---- DATE CHECK (red box)
-    box_top = y
-    box_h = 62
-    d.rectangle([14, y, W - 14, y + box_h], fill=DATE_BG, outline=RED,
+    # ---- bottom: DATE CHECK (full width) — stays at the bottom per
+    # Leons 19:51 WIB; the map moved up beside ALSO ON SATURDAY.
+    dc_w = W - 28
+    d.rectangle([14, y, 14 + dc_w, y + 58], fill=DATE_BG, outline=RED,
                 width=2)
     d.text((22, y + 4), "DATE CHECK \u2014 EVERY STORY ABOVE HAPPENED OR WAS "
                         "FIRST REPORTED ON SATURDAY 28 NOVEMBER 2026",
@@ -980,28 +1020,44 @@ def build():
             "(Fri 27)  \u00d7 Canada upholds Quebec symbols ban (Fri 27)  "
             "\u00d7 \u201cCyber Friday\u201d hacks: Cloud One, SAP, FIFA, DWP "
             "(Fri 27)")
-    ty = draw_wrapped(d, 22, y + 17, left, F(SANS, 10), W - 44, leading=11,
-                      max_lines=2)
+    ty = draw_wrapped(d, 22, y + 17, left, F(SANS, 9), dc_w - 16,
+                      leading=10, max_lines=2)
     notyet = ("NOT YET:  Spain election (Sun 29)  \u00b7  Gukesh\u2013Sindarov "
               "Game 5 (Sun 29)  \u00b7  ICC Duterte trial opens (Mon 30)  "
               "\u00b7  India delimitation bill (Mon 30)  \u00b7  Cyber Monday "
               "($15.1B forecast)  \u00b7  Eisenkot deadline (6 Dec)  \u00b7  "
               "EU budget summit (17\u201318 Dec)")
-    draw_wrapped(d, 22, ty + 2, notyet, F(SANS, 10), W - 44, leading=11,
-                 max_lines=2)
-    y = box_top + box_h
+    draw_wrapped(d, 22, ty + 2, notyet, F(SANS, 9), dc_w - 16,
+                 leading=10, max_lines=2)
+    y += 58
+    rule(d, y, width=1)
+    y += 3
 
     # ---- footer: sources + HOW SURE legend
     center(d, y, "Sources: Reuters, AP, AFP, BBC, Xinhua, APS, UKMTO, CEC, "
                  "Adobe Analytics, Chess.com, ABC. Every story happened or "
                  "was first reported on Saturday 28 November 2026. Every "
                  "drawing original.", F(SANS, 9), fill=GREY)
-    y += 10
-    center(d, y, "HOW SURE:  OFFICIAL \u2014 authority\u2019s own record  \u00b7  "
-                 "CONFIRMED \u2014 2+ independent outlets  \u00b7  REPORTED \u2014 one "
-                 "outlet  \u00b7  CLAIM \u2014 one side\u2019s account, attributed",
-           F(SANS_B, 9), fill=INK)
-    y += 10
+    y += 9
+    # HOW SURE legend with coloured terms (match badge colours)
+    fnt_hs = F(SANS_B, 9)
+    hs_segs = [
+        ("HOW SURE:  ", INK),
+        ("OFFICIAL", NAVY),
+        (" \u2014 authority\u2019s own record  \u00b7  ", INK),
+        ("CONFIRMED", GREEN),
+        (" \u2014 2+ independent outlets  \u00b7  ", INK),
+        ("REPORTED", (30, 90, 160)),
+        (" \u2014 one outlet  \u00b7  ", INK),
+        ("CLAIM", (220, 120, 0)),
+        (" \u2014 one side\u2019s account, attributed", INK),
+    ]
+    hs_w = sum(d.textlength(t, font=fnt_hs) for t, _ in hs_segs)
+    hx = (W - hs_w) // 2
+    for text, col in hs_segs:
+        d.text((hx, y), text, font=fnt_hs, fill=col)
+        hx += d.textlength(text, font=fnt_hs)
+    y += 9
     return img, y
 
 
